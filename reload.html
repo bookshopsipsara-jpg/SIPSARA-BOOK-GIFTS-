@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIPSARA Online Reload</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.reload-box{
+max-width:500px;
+margin:60px auto;
+padding:30px;
+background:white;
+border-radius:20px;
+box-shadow:0 5px 25px #0002;
+}
+.reload-box h1{text-align:center;color:#183b56}
+.reload-box p{text-align:center;color:#777}
+.reload-box label{
+display:block;
+margin-top:18px;
+font-weight:bold;
+}
+.reload-box input,.reload-box select{
+width:100%;
+padding:13px;
+margin-top:7px;
+border:1px solid #ddd;
+border-radius:9px;
+font-size:15px;
+}
+.reload-box button{
+width:100%;
+margin-top:25px;
+padding:15px;
+background:#20b86a;
+color:white;
+border:0;
+border-radius:30px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+}
+.back{
+display:block;
+text-align:center;
+margin-top:20px;
+color:#183b56;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a class="logo" href="index.html">📚 SIPSARA <small>BOOK SHOP</small></a>
+</header>
+
+<div class="reload-box">
+
+<h1>📱 Online Reload</h1>
+<p>ඔබට අවශ්‍ය Mobile Network එක තෝරන්න.</p>
+
+<form id="reloadForm">
+
+<label>Network එක තෝරන්න</label>
+<select id="network" required>
+<option value="">Select Network</option>
+<option>Dialog</option>
+<option>Mobitel</option>
+<option>Airtel</option>
+<option>Hutch</option>
+</select>
+
+<label>Phone Number</label>
+<input type="tel" id="phone" placeholder="07XXXXXXXX" pattern="07[0-9]{8}" maxlength="10" required>
+
+<label>Reload Amount (Rs.)</label>
+<select id="amount" required>
+<option value="">Select Amount</option>
+<option value="50">Rs. 50</option>
+<option value="100">Rs. 100</option>
+<option value="200">Rs. 200</option>
+<option value="500">Rs. 500</option>
+<option value="1000">Rs. 1000</option>
+<option value="1500">Rs. 1500</option>
+<option value="2000">Rs. 2000</option>
+<option value="Other">Other Amount - WhatsApp හරහා විමසන්න</option>
+</select>
+
+<button type="submit">WhatsApp හරහා Order කරන්න</button>
+
+</form>
+
+<a class="back" href="index.html">← Website එකට ආපසු</a>
+
+</div>
+
+<script>
+document.getElementById("reloadForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+const network=document.getElementById("network").value;
+const phone=document.getElementById("phone").value;
+const amount=document.getElementById("amount").value;
+
+const message=
+"📱 SIPSARA BOOK SHOP - Reload Order\n\n"+
+"Network: "+network+"\n"+
+"Phone Number: "+phone+"\n"+
+"Amount: "+(amount==="Other"?"Other Amount": "Rs. "+amount)+"\n\n"+
+"Please confirm my reload order.";
+
+window.open(
+"https://wa.me/94750659855?text="+encodeURIComponent(message),
+"_blank"
+);
+});
+</script>
+
+</body>
+</html>
