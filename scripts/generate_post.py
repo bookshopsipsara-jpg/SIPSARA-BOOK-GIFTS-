@@ -3,6 +3,7 @@ import os
 import json
 import urllib.request
 import urllib.parse
+import urllib.error
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -41,8 +42,14 @@ Do not invent discounts, prices or offers.
 """
 
     payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"responseMimeType": "application/json"}
+        "contents": [
+            {
+                "parts": [{"text": prompt}]
+            }
+        ],
+        "generationConfig": {
+            "responseMimeType": "application/json"
+        }
     }
 
     url = (
@@ -73,8 +80,14 @@ Do not invent discounts, prices or offers.
 
 
 def publish_to_facebook(post):
-    graph_version = os.environ.get("FACEBOOK_GRAPH_VERSION", "v23.0")
-    url = f"https://graph.facebook.com/{graph_version}/{FB_PAGE_ID}/feed"
+    graph_version = os.environ.get(
+        "FACEBOOK_GRAPH_VERSION", "v23.0"
+    )
+
+    url = (
+        f"https://graph.facebook.com/{graph_version}/"
+        f"{FB_PAGE_ID}/feed"
+    )
 
     message = post["title"] + "\n\n" + post["content"]
 
@@ -83,10 +96,21 @@ def publish_to_facebook(post):
         "access_token": FB_PAGE_ACCESS_TOKEN
     }).encode("utf-8")
 
-    request = urllib.request.Request(url, data=data, method="POST")
+    request = urllib.request.Request(
+        url,
+        data=data,
+        method="POST"
+    )
 
-    with urllib.request.urlopen(request, timeout=60) as response:
-        result = json.loads(response.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            result = json.loads(response.read().decode("utf-8"))
+
+    except urllib.error.HTTPError as error:
+        error_body = error.read().decode("utf-8")
+        print("FACEBOOK ERROR DETAILS:")
+        print(error_body)
+        raise
 
     post_id = result.get("id")
 
@@ -95,34 +119,49 @@ def publish_to_facebook(post):
 
     print("Facebook post published successfully.")
     print("Facebook Post ID:", post_id)
+
     return post_id
 
 
-posts = read_posts()
+def main():
+    print("SIPSARA AI Auto Post Starting...")
+    print("Date:", TODAY)
 
-post = next(
-    (item for item in posts if item.get("date") == TODAY),
-    None
-)
+    posts = read_posts()
 
-if post is None:
-    print("Generating today's AI post...")
-    generated = generate_post()
+    post = next(
+        (item for item in posts if item.get("date") == TODAY),
+        None
+    )
 
-    post = {
-        "title": generated["title"],
-        "content": generated["content"],
-        "date": TODAY,
-        "facebook_post_id": None
-    }
+    if post is None:
+        print("Generating today's AI post...")
 
-    posts.insert(0, post)
-    save_posts(posts)
-    print("Website post saved successfully.")
+        generated = generate_post()
 
-if post.get("facebook_post_id"):
-    print("Facebook post already published. Skipping duplicate.")
-else:
+        post = {
+            "title": generated["title"],
+            "content": generated["content"],
+            "date": TODAY,
+            "facebook_post_id": None
+        }
+
+        posts.insert(0, post)
+        save_posts(posts)
+
+        print("Website post saved successfully.")
+
+    else:
+        print("Today's website post already exists.")
+
+        if "facebook_post_id" not in post:
+            post["facebook_post_id"] = None
+
+    if post.get("facebook_post_id"):
+        print("Facebook post already published.")
+        print("Skipping duplicate Facebook post.")
+        return
+
     print("Publishing post to Facebook...")
 
     post_id = publish_to_facebook(post)
@@ -131,5 +170,8 @@ else:
     save_posts(posts)
 
     print("Facebook Post ID saved successfully.")
+    print("SIPSARA AI Auto Post completed successfully.")
 
-print("SIPSARA AI Auto Post completed.")
+
+if __name__ == "__main__":
+    main()
