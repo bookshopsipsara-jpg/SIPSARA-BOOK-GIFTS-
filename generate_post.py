@@ -14,20 +14,20 @@ FB_PAGE_ACCESS_TOKEN = os.environ["FB_PAGE_ACCESS_TOKEN"]
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POSTS_FILE = os.path.join(ROOT, "posts.json")
 
-today = datetime.now(ZoneInfo("Asia/Colombo")).strftime("%Y-%m-%d")
+TODAY = datetime.now(ZoneInfo("Asia/Colombo")).strftime("%Y-%m-%d")
 
 
 def read_posts():
     if not os.path.exists(POSTS_FILE):
         return []
 
-    with open(POSTS_FILE, "r", encoding="utf-8") as f:
-        return json.load(f)
+    with open(POSTS_FILE, "r", encoding="utf-8") as file:
+        return json.load(file)
 
 
 def save_posts(posts):
-    with open(POSTS_FILE, "w", encoding="utf-8") as f:
-        json.dump(posts, f, ensure_ascii=False, indent=2)
+    with open(POSTS_FILE, "w", encoding="utf-8") as file:
+        json.dump(posts, file, ensure_ascii=False, indent=2)
 
 
 def generate_post():
@@ -52,7 +52,7 @@ Do not invent discounts, prices or offers.
 
     url = (
         "https://generativelanguage.googleapis.com/"
-        "v1beta/models/gemini-3.5-flash-lite:generateContent"
+        "v1beta/models/gemini-2.5-flash:generateContent"
     )
 
     request = urllib.request.Request(
@@ -69,12 +69,17 @@ Do not invent discounts, prices or offers.
         result = json.loads(response.read().decode("utf-8"))
 
     content = result["candidates"][0]["content"]["parts"][0]["text"]
-    return json.loads(content)
+    post = json.loads(content)
+
+    if not post.get("title") or not post.get("content"):
+        raise Exception("Gemini returned an invalid post.")
+
+    return post
 
 
 def publish_to_facebook(post):
     graph_version = os.environ.get(
-        "FACEBOOK_GRAPH_VERSION", "v27.0"
+        "FACEBOOK_GRAPH_VERSION", "v23.0"
     )
 
     url = (
@@ -98,45 +103,49 @@ def publish_to_facebook(post):
     with urllib.request.urlopen(request, timeout=60) as response:
         result = json.loads(response.read().decode("utf-8"))
 
-    if not result.get("id"):
-        raise Exception("Facebook did not return a post ID.")
+    post_id = result.get("id")
+
+    if not post_id:
+        raise Exception("Facebook did not return a Post ID.")
 
     print("Facebook post published successfully.")
-    print("Facebook Post ID:", result["id"])
+    print("Facebook Post ID:", post_id)
+
+    return post_id
 
 
 posts = read_posts()
 
-existing = next(
-    (p for p in posts if p.get("date") == today),
+post = next(
+    (item for item in posts if item.get("date") == TODAY),
     None
 )
 
-if existing:
-    print("Today's post already exists. Reusing it.")
-    post = existing
-else:
+if post is None:
     print("Generating today's AI post...")
     generated = generate_post()
 
     post = {
         "title": generated["title"],
         "content": generated["content"],
-        "date": today
+        "date": TODAY,
+        "facebook_post_id": None
     }
 
     posts.insert(0, post)
     save_posts(posts)
-
     print("Website post saved successfully.")
 
-try:
-    publish_to_facebook(post)
+if post.get("facebook_post_id"):
+    print("Facebook post already published. Skipping duplicate.")
+else:
+    print("Publishing post to Facebook...")
 
-except urllib.error.HTTPError as error:
-    print("Facebook publishing failed.")
-    print(error.read().decode("utf-8"))
+    post_id = publish_to_facebook(post)
 
-except Exception as error:
-    print("Facebook publishing failed:", str(error))
-    raise
+    post["facebook_post_id"] = post_id
+    save_posts(posts)
+
+    print("Facebook Post ID saved successfully.")
+
+print("SIPSARA AI Auto Post completed.")
