@@ -9,6 +9,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: sipsara-daily-ai-post
+  cancel-in-progress: false
+
 jobs:
   create-and-publish:
     runs-on: ubuntu-latest
@@ -16,6 +20,8 @@ jobs:
     steps:
       - name: Checkout Website
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -34,6 +40,29 @@ jobs:
         run: |
           git config user.name "SIPSARA AI Bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          git fetch origin main
+          git rebase origin/main
+
           git add posts.json
-          git diff --cached --quiet || git commit -m "Add daily AI post"
-          git push
+
+          if git diff --cached --quiet; then
+            echo "No website changes to save."
+            exit 0
+          fi
+
+          git commit -m "Add daily AI post"
+
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              echo "Website post saved successfully."
+              exit 0
+            fi
+
+            echo "Push attempt $attempt failed. Syncing with GitHub..."
+            git fetch origin main
+            git rebase origin/main
+          done
+
+          echo "Could not push changes after 3 attempts."
+          exit 1
