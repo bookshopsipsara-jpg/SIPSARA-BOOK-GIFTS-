@@ -4,50 +4,150 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#5879e8">
 <title>SIPSARA Online Reload</title>
-<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-.reload-box{
-max-width:500px;
-margin:60px auto;
-padding:30px;
-background:white;
-border-radius:20px;
-box-shadow:0 5px 25px #0002;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-.reload-box h1{text-align:center;color:#183b56}
-.reload-box p{text-align:center;color:#777}
-.reload-box label{
-display:block;
-margin-top:18px;
-font-weight:bold;
+
+body {
+  font-family: "Nunito", "Noto Sans Sinhala", sans-serif;
+  background: linear-gradient(110deg,#eef4ff 0%,#eef4ff 50%,#f5efff 50%,#f5efff 100%);
+  color: #293b70;
+  min-height: 100vh;
 }
-.reload-box input,.reload-box select{
-width:100%;
-padding:13px;
-margin-top:7px;
-border:1px solid #ddd;
-border-radius:9px;
-font-size:15px;
+
+header {
+  background: white;
+  padding: 18px 25px;
+  box-shadow: 0 4px 20px #40508015;
 }
-.reload-box button{
-width:100%;
-margin-top:25px;
-padding:15px;
-background:#20b86a;
-color:white;
-border:0;
-border-radius:30px;
-font-size:16px;
-font-weight:bold;
-cursor:pointer;
+
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  color: #5879e8;
+  text-decoration: none;
 }
-.back{
-display:block;
-text-align:center;
-margin-top:20px;
-color:#183b56;
+
+.logo small {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #9271e8;
+}
+
+.reload-box {
+  max-width: 520px;
+  margin: 55px auto;
+  padding: 35px;
+  background: white;
+  border: 1px solid #e3e9fa;
+  border-radius: 25px;
+  box-shadow: 0 12px 35px #4b5f9615;
+}
+
+.reload-icon {
+  text-align: center;
+  font-size: 55px;
+  margin-bottom: 10px;
+}
+
+.reload-box h1 {
+  text-align: center;
+  font-size: 30px;
+  color: #5879e8;
+}
+
+.reload-box .description {
+  text-align: center;
+  color: #77819b;
+  margin: 8px 0 25px;
+}
+
+label {
+  display: block;
+  margin-top: 18px;
+  font-weight: 800;
+  color: #344778;
+}
+
+input, select {
+  width: 100%;
+  padding: 14px;
+  margin-top: 7px;
+  border: 1px solid #dce3f5;
+  border-radius: 12px;
+  font-size: 15px;
+  font-family: inherit;
+  background: #fbfcff;
+  color: #293b70;
+  outline: none;
+}
+
+input:focus, select:focus {
+  border-color: #9271e8;
+  box-shadow: 0 0 0 3px #9271e820;
+}
+
+.submit-btn {
+  width: 100%;
+  margin-top: 27px;
+  padding: 15px;
+  background: linear-gradient(90deg,#5879e8,#9271e8);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+  font-family: inherit;
+  transition: .2s;
+}
+
+.submit-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px #5879e840;
+}
+
+.back {
+  display: block;
+  text-align: center;
+  margin-top: 22px;
+  color: #5879e8;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.note {
+  margin-top: 20px;
+  padding: 13px;
+  background: #f1f4ff;
+  color: #627095;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 13px;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #77819b;
+  font-size: 13px;
+}
+
+@media(max-width:600px) {
+  .reload-box {
+    margin: 25px 15px;
+    padding: 25px 20px;
+  }
 }
 </style>
 </head>
@@ -55,68 +155,100 @@ color:#183b56;
 <body>
 
 <header>
-<a class="logo" href="index.html">📚 SIPSARA <small>BOOK SHOP</small></a>
+  <a class="logo" href="index.html">
+    SIPSARA
+    <small>BOOK SHOP</small>
+  </a>
 </header>
 
+<main>
 <div class="reload-box">
 
-<h1>📱 Online Reload</h1>
-<p>ඔබට අවශ්‍ය Mobile Network එක තෝරන්න.</p>
+  <div class="reload-icon">📱</div>
 
-<form id="reloadForm">
+  <h1>Online Reload</h1>
+  <p class="description">ඔබට අවශ්‍ය Mobile Reload එක Order කරන්න.</p>
 
-<label>Network එක තෝරන්න</label>
-<select id="network" required>
-<option value="">Select Network</option>
-<option>Dialog</option>
-<option>Mobitel</option>
-<option>Airtel</option>
-<option>Hutch</option>
-</select>
+  <form id="reloadForm">
 
-<label>Phone Number</label>
-<input type="tel" id="phone" placeholder="07XXXXXXXX" pattern="07[0-9]{8}" maxlength="10" required>
+    <label for="network">Mobile Network එක</label>
+    <select id="network" required>
+      <option value="">Select Network</option>
+      <option value="Dialog">Dialog</option>
+      <option value="Mobitel">Mobitel</option>
+      <option value="Airtel">Airtel</option>
+      <option value="Hutch">Hutch</option>
+    </select>
 
-<label>Reload Amount (Rs.)</label>
-<select id="amount" required>
-<option value="">Select Amount</option>
-<option value="50">Rs. 50</option>
-<option value="100">Rs. 100</option>
-<option value="200">Rs. 200</option>
-<option value="500">Rs. 500</option>
-<option value="1000">Rs. 1000</option>
-<option value="1500">Rs. 1500</option>
-<option value="2000">Rs. 2000</option>
-<option value="Other">Other Amount - WhatsApp හරහා විමසන්න</option>
-</select>
+    <label for="phone">Phone Number</label>
+    <input
+      type="tel"
+      id="phone"
+      placeholder="07XXXXXXXX"
+      pattern="07[0-9]{8}"
+      maxlength="10"
+      inputmode="numeric"
+      required
+    >
 
-<button type="submit">WhatsApp හරහා Order කරන්න</button>
+    <label for="amount">Reload Amount (Rs.)</label>
+    <select id="amount" required>
+      <option value="">Select Amount</option>
+      <option value="50">Rs. 50</option>
+      <option value="100">Rs. 100</option>
+      <option value="200">Rs. 200</option>
+      <option value="500">Rs. 500</option>
+      <option value="1000">Rs. 1000</option>
+      <option value="1500">Rs. 1500</option>
+      <option value="2000">Rs. 2000</option>
+      <option value="Other">Other Amount - WhatsApp හරහා විමසන්න</option>
+    </select>
 
-</form>
+    <button type="submit" class="submit-btn">
+      💬 WhatsApp හරහා Order කරන්න
+    </button>
 
-<a class="back" href="index.html">← Website එකට ආපසු</a>
+  </form>
+
+  <div class="note">
+    ℹ️ ඔබගේ Order එක WhatsApp හරහා අප වෙත යොමු වේ.
+    Reload එක සිදු කළ බව WhatsApp තහවුරු කිරීමෙන් පසුව පරීක්ෂා කරන්න.
+  </div>
+
+  <a class="back" href="index.html">← Website එකට ආපසු</a>
 
 </div>
+</main>
+
+<footer>
+  © <span id="year"></span> SIPSARA BOOK SHOP
+  <br>
+  Powered by Sachintha Bandara
+</footer>
 
 <script>
-document.getElementById("reloadForm").addEventListener("submit",function(e){
-e.preventDefault();
+document.getElementById("year").textContent =
+  new Date().getFullYear();
 
-const network=document.getElementById("network").value;
-const phone=document.getElementById("phone").value;
-const amount=document.getElementById("amount").value;
+document.getElementById("reloadForm").addEventListener("submit", function(e) {
+  e.preventDefault();
 
-const message=
-"📱 SIPSARA BOOK SHOP - Reload Order\n\n"+
-"Network: "+network+"\n"+
-"Phone Number: "+phone+"\n"+
-"Amount: "+(amount==="Other"?"Other Amount": "Rs. "+amount)+"\n\n"+
-"Please confirm my reload order.";
+  const network = document.getElementById("network").value;
+  const phone = document.getElementById("phone").value;
+  const amount = document.getElementById("amount").value;
 
-window.open(
-"https://wa.me/94750659855?text="+encodeURIComponent(message),
-"_blank"
-);
+  const message =
+    "📱 SIPSARA BOOK SHOP - Reload Order\n\n" +
+    "Network: " + network + "\n" +
+    "Phone Number: " + phone + "\n" +
+    "Amount: " + (amount === "Other" ? "Other Amount" : "Rs. " + amount) +
+    "\n\nPlease confirm my reload order.";
+
+  window.open(
+    "https://wa.me/94750659855?text=" + encodeURIComponent(message),
+    "_blank",
+    "noopener"
+  );
 });
 </script>
 

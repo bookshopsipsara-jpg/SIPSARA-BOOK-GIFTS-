@@ -4,404 +4,708 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#eef1ff">
+  <meta name="theme-color" content="#5879e8">
   <meta name="description" content="SIPSARA BOOK SHOP - Books, Stationery, Gifts and Online Services.">
   <title>SIPSARA BOOK SHOP | Read More. Dream More.</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --blue: #5879e8;
+      --purple: #9271e8;
+      --dark: #25345b;
+      --light: #eef3ff;
+      --white: #ffffff;
+      --yellow: #ffcf70;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Nunito", "Noto Sans Sinhala", sans-serif;
+      color: var(--dark);
+      background: linear-gradient(110deg, #eef4ff 0%, #eef4ff 50%, #f5efff 50%, #f5efff 100%);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .announcement {
+      background: linear-gradient(90deg, var(--blue), var(--purple));
+      color: white;
+      text-align: center;
+      padding: 9px 15px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,.96);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 20px rgba(40,60,120,.08);
+    }
+
+    .navbar {
+      max-width: 1200px;
+      margin: auto;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: 900;
+      color: var(--blue);
+      line-height: 1.2;
+    }
+
+    .logo span {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--purple);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    nav a {
+      font-size: 14px;
+      font-weight: 800;
+      transition: .2s;
+    }
+
+    nav a:hover {
+      color: var(--purple);
+    }
+
+    .menu-btn {
+      display: none;
+      border: 0;
+      background: var(--blue);
+      color: white;
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .hero {
+      max-width: 1200px;
+      margin: 35px auto;
+      padding: 70px 35px;
+      border-radius: 30px;
+      background: linear-gradient(120deg, #dce8ff, #e9ddff);
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      align-items: center;
+      gap: 35px;
+      overflow: hidden;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      padding: 8px 16px;
+      background: white;
+      color: var(--purple);
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 900;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(35px, 5vw, 60px);
+      line-height: 1.15;
+      color: #293b70;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: var(--purple);
+    }
+
+    .hero p {
+      max-width: 570px;
+      color: #536181;
+      font-size: 17px;
+      margin-bottom: 25px;
+    }
+
+    .hero-art {
+      text-align: center;
+      font-size: clamp(100px, 18vw, 190px);
+      animation: float 4s ease-in-out infinite;
+      filter: drop-shadow(0 20px 15px rgba(50,60,120,.15));
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-17px) rotate(4deg); }
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 23px;
+      border-radius: 30px;
+      background: linear-gradient(90deg, var(--blue), var(--purple));
+      color: white;
+      font-weight: 900;
+      margin: 5px 7px 5px 0;
+      box-shadow: 0 7px 18px rgba(88,121,232,.22);
+      transition: .25s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 22px rgba(88,121,232,.3);
+    }
+
+    .btn-light {
+      background: white;
+      color: var(--blue);
+    }
+
+    .section {
+      max-width: 1200px;
+      margin: auto;
+      padding: 65px 22px;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .section-heading span {
+      color: var(--purple);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 12px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(28px, 4vw, 39px);
+      color: #293b70;
+      margin-top: 5px;
+    }
+
+    .section-heading p {
+      color: #68738e;
+      margin-top: 8px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #e3e9fa;
+      padding: 28px 23px;
+      border-radius: 22px;
+      box-shadow: 0 8px 25px rgba(75,95,150,.08);
+      transition: .3s;
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 15px 30px rgba(75,95,150,.15);
+    }
+
+    .card-icon {
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-size: 20px;
+      color: #344778;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: #68738e;
+      font-size: 14px;
+    }
+
+    .about-box {
+      background: white;
+      padding: 40px;
+      border-radius: 25px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 30px;
+      box-shadow: 0 8px 25px rgba(75,95,150,.08);
+    }
+
+    .about-art {
+      text-align: center;
+      font-size: 110px;
+    }
+
+    .about-box h2 {
+      color: var(--blue);
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .reload-box {
+      background: linear-gradient(120deg, #dce8ff, #e9ddff);
+      padding: 40px 25px;
+      text-align: center;
+      border-radius: 25px;
+    }
+
+    .reload-box h2 {
+      font-size: 30px;
+      color: #293b70;
+      margin-bottom: 10px;
+    }
+
+    .updates-area {
+      background: rgba(255,255,255,.65);
+      border-radius: 25px;
+      padding: 30px;
+    }
+
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .posts-grid .card {
+      padding: 22px;
+    }
+
+    .posts-grid small {
+      display: block;
+      color: var(--purple);
+      margin-top: 14px;
+      font-weight: 800;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .contact-item {
+      background: white;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 5px 18px rgba(75,95,150,.07);
+    }
+
+    .contact-item strong {
+      display: block;
+      color: var(--purple);
+      margin-bottom: 5px;
+    }
+
+    footer {
+      background: #26365f;
+      color: white;
+      text-align: center;
+      padding: 35px 20px;
+      margin-top: 40px;
+    }
+
+    footer p {
+      margin: 6px;
+      font-size: 14px;
+    }
+
+    footer a {
+      color: #ffcf70;
+      font-weight: 800;
+    }
+
+    .whatsapp {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 999;
+      background: #20c66b;
+      color: white;
+      padding: 13px 18px;
+      border-radius: 35px;
+      font-weight: 900;
+      box-shadow: 0 6px 20px rgba(0,0,0,.2);
+    }
+
+    @media(max-width: 850px) {
+      .menu-btn { display: block; }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: white;
+        padding: 20px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+        box-shadow: 0 10px 20px rgba(0,0,0,.08);
+      }
+
+      nav.open { display: flex; }
+
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 45px 22px;
+      }
+
+      .hero p { margin-left: auto; margin-right: auto; }
+
+      .grid, .posts-grid { grid-template-columns: repeat(2,1fr); }
+    }
+
+    @media(max-width: 580px) {
+      .grid, .posts-grid, .contact-grid, .about-box {
+        grid-template-columns: 1fr;
+      }
+
+      .section { padding: 45px 16px; }
+      .about-box { padding: 25px; }
+      .hero { margin: 15px; }
+      .navbar { padding: 13px 16px; }
+      .logo { font-size: 20px; }
+    }
+
+    @media(prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
   <div class="announcement">
-    ✨ Welcome to SIPSARA BOOK SHOP — Your World of Books & Knowledge!
+    📚 Welcome to SIPSARA BOOK SHOP — Read More. Learn More. Dream More!
   </div>
 
-  <header class="header">
-    <div class="container nav-container">
-
+  <header>
+    <div class="navbar">
       <a href="#home" class="logo">
-        <span class="logo-icon">📚</span>
-        <span>
-          <strong>SIPSARA</strong>
-          <small>BOOK SHOP</small>
-        </span>
+        SIPSARA
+        <span>BOOK SHOP</span>
       </a>
 
-      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
-        ☰
-      </button>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
 
       <nav id="nav">
         <a href="#home">Home</a>
         <a href="#about">අප ගැන</a>
         <a href="#products">Products</a>
         <a href="#services">Services</a>
-        <a href="reload.html">Reload</a>
+        <a href="#reload">Reload</a>
         <a href="#updates">Updates</a>
-        <a href="#contact" class="nav-contact">Contact Us</a>
+        <a href="#contact">Contact</a>
       </nav>
-
     </div>
   </header>
 
   <main>
-
-    <!-- HERO SECTION -->
     <section class="hero" id="home">
-      <div class="container hero-grid">
-
-        <div class="hero-content">
-          <span class="eyebrow">🌈 YOUR FRIENDLY BOOKSTORE</span>
-
-          <h1>
-            Your World of
-            <span>Books & Knowledge</span>
-          </h1>
-
-          <p>
-            ඔබට අවශ්‍ය පොත්පත්, පාසල් උපකරණ, ලිපිද්‍රව්‍ය,
-            තෑගි භාණ්ඩ සහ තවත් බොහෝ සේවාවන් එකම තැනකින්.
-          </p>
-
-          <div class="hero-buttons">
-            <a href="#products" class="btn btn-primary">Explore Products →</a>
-            <a href="#contact" class="btn btn-light">Contact Us</a>
-          </div>
-
-          <div class="hero-note">
-            💙 Read More. Learn More. Dream More!
-          </div>
-        </div>
-
-        <div class="hero-art">
-          <div class="art-circle"></div>
-          <div class="floating-book book-one">📘</div>
-          <div class="floating-book book-two">📕</div>
-          <div class="floating-book book-three">📗</div>
-          <div class="hero-main-book">📚</div>
-          <div class="floating-star star-one">⭐</div>
-          <div class="floating-star star-two">✨</div>
-          <div class="art-caption">Let's Learn & Grow!</div>
-        </div>
-
+      <div>
+        <span class="hero-tag">✨ Your Favourite Book Store</span>
+        <h1>Your World of <span>Books & Knowledge</span></h1>
+        <p>
+          ඔබට අවශ්‍ය පොත්පත්, පාසල් උපකරණ, තෑගි භාණ්ඩ සහ
+          විවිධ සේවාවන් එකම ස්ථානයකින් ලබාගන්න.
+        </p>
+        <a class="btn" href="#products">Explore Products</a>
+        <a class="btn btn-light" href="#contact">Contact Us</a>
       </div>
+
+      <div class="hero-art" aria-hidden="true">📚</div>
     </section>
 
-    <!-- FEATURES -->
-    <section class="features">
-      <div class="container feature-grid">
-
-        <div class="feature-card">
-          <span>📚</span>
-          <div>
-            <h3>Quality Books</h3>
-            <p>ගුණාත්මක පොත්පත්</p>
-          </div>
-        </div>
-
-        <div class="feature-card">
-          <span>✏️</span>
-          <div>
-            <h3>Stationery</h3>
-            <p>පාසල් උපකරණ</p>
-          </div>
-        </div>
-
-        <div class="feature-card">
-          <span>🎁</span>
-          <div>
-            <h3>Gift Items</h3>
-            <p>ලස්සන තෑගි භාණ්ඩ</p>
-          </div>
-        </div>
-
-        <div class="feature-card">
-          <span>💻</span>
-          <div>
-            <h3>Online Services</h3>
-            <p>විවිධ Online සේවාවන්</p>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="section about-section" id="about">
-      <div class="container about-grid">
-
-        <div class="about-art">
-          <div class="about-circle">
-            <span>🏫</span>
-            <span>📖</span>
-            <span>🎓</span>
-          </div>
-        </div>
-
-        <div class="about-content">
-          <span class="eyebrow">💜 ABOUT SIPSARA</span>
-          <h2>Welcome to <span>SIPSARA BOOK SHOP</span></h2>
-
-          <p>
-            SIPSARA BOOK SHOP වෙත ඔබ සාදරයෙන් පිළිගනිමු!
-            පොත්පත්, පාසල් උපකරණ, Stationery, Gift Items
-            සහ විවිධ සේවාවන් ඔබ වෙත ලබාදීමට අපි කැපවී සිටිමු.
-          </p>
-
-          <p>
-            දැනුමෙන් පිරි අනාගතයක් වෙනුවෙන් ඔබේ විශ්වාසවන්ත
-            සහකරු වීමට අපි සූදානම්.
-          </p>
-
-          <a href="#contact" class="btn btn-primary">Get in Touch →</a>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- PRODUCTS -->
-    <section class="section products-section" id="products">
-      <div class="container">
-
-        <div class="section-heading">
-          <span class="eyebrow">🛍️ OUR COLLECTION</span>
-          <h2>Explore Our <span>Products</span></h2>
-          <p>ඔබට අවශ්‍ය සියලුම දේ එකම තැනකින්.</p>
-        </div>
-
-        <div class="product-grid">
-
-          <article class="product-card">
-            <div class="product-icon blue">📚</div>
-            <span class="card-label">Education</span>
-            <h3>School Books</h3>
-            <p>පාසල් පෙළපොත් සහ අධ්‍යාපනික පොත්.</p>
-          </article>
-
-          <article class="product-card">
-            <div class="product-icon pink">📖</div>
-            <span class="card-label">Reading</span>
-            <h3>Story Books & Novels</h3>
-            <p>කතන්දර පොත් සහ නවකතා.</p>
-          </article>
-
-          <article class="product-card">
-            <div class="product-icon yellow">✏️</div>
-            <span class="card-label">Stationery</span>
-            <h3>Stationery</h3>
-            <p>පෑන්, පැන්සල්, පොත් සහ ලිපිද්‍රව්‍ය.</p>
-          </article>
-
-          <article class="product-card">
-            <div class="product-icon purple">🎁</div>
-            <span class="card-label">Special</span>
-            <h3>Gift Items</h3>
-            <p>විවිධ තෑගි භාණ්ඩ සහ අලංකාර භාණ්ඩ.</p>
-          </article>
-
-          <article class="product-card">
-            <div class="product-icon green">🎒</div>
-            <span class="card-label">School</span>
-            <h3>School Supplies</h3>
-            <p>පාසල් බෑග් සහ පාසල් අවශ්‍යතා.</p>
-          </article>
-
-          <article class="product-card">
-            <div class="product-icon orange">🧠</div>
-            <span class="card-label">Learning</span>
-            <h3>Educational Books</h3>
-            <p>දැනුම සහ අධ්‍යාපනය වර්ධනය කරන පොත්.</p>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- SERVICES -->
-    <section class="section services-section" id="services">
-      <div class="container">
-
-        <div class="section-heading">
-          <span class="eyebrow">⚡ WHAT WE OFFER</span>
-          <h2>Our <span>Services</span></h2>
-          <p>ඔබගේ දෛනික අවශ්‍යතා සඳහා විවිධ සේවාවන්.</p>
-        </div>
-
-        <div class="service-grid">
-
-          <article class="service-card">
-            <span>🖨️</span>
-            <h3>Printing & Photocopy</h3>
-            <p>Printing සහ Photocopy සේවාවන්.</p>
-          </article>
-
-          <article class="service-card">
-            <span>🎨</span>
-            <h3>Photo Editing</h3>
-            <p>ඔබගේ ඡායාරූප අලංකාර ලෙස සකස් කිරීම.</p>
-          </article>
-
-          <article class="service-card">
-            <span>👕</span>
-            <h3>T-Shirt Printing</h3>
-            <p>අලංකාර T-Shirt Design සහ Printing.</p>
-          </article>
-
-          <article class="service-card">
-            <span>📱</span>
-            <h3>Mobile Reload</h3>
-            <p>විවිධ ජංගම දුරකථන ජාල සඳහා Reload.</p>
-            <a href="reload.html">Reload Now →</a>
-          </article>
-
-          <article class="service-card">
-            <span>💳</span>
-            <h3>Bill Payments</h3>
-            <p>විවිධ බිල්පත් ගෙවීමේ සේවාවන්.</p>
-          </article>
-
-          <article class="service-card">
-            <span>🌐</span>
-            <h3>Online Services</h3>
-            <p>විවිධ Online සහ Digital සේවාවන්.</p>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- RELOAD -->
-    <section class="reload-section" id="reload">
-      <div class="container reload-box">
+    <section class="section" id="about">
+      <div class="about-box">
         <div>
-          <span class="eyebrow">📲 QUICK RELOAD</span>
-          <h2>Stay Connected!</h2>
-          <p>Mobile Reload සේවාව ලබාගැනීමට අප හා සම්බන්ධ වන්න.</p>
+          <h2>Welcome to SIPSARA!</h2>
+          <p>
+            SIPSARA BOOK SHOP වෙත ඔබ සාදරයෙන් පිළිගනිමු.
+            ඔබේ අධ්‍යාපනික අවශ්‍යතා සහ දෛනික අවශ්‍යතා සඳහා
+            ගුණාත්මක භාණ්ඩ සහ විශ්වාසදායක සේවාවන් ලබාදීම
+            අපගේ අරමුණයි.
+          </p>
+          <br>
+          <strong>Read More. Learn More. Dream More!</strong>
         </div>
-        <a href="reload.html" class="btn btn-primary">Go to Reload →</a>
+        <div class="about-art">🎓📖</div>
       </div>
     </section>
 
-    <!-- PAYMENT -->
-    <section class="section payment-section">
-      <div class="container payment-box">
-        <div class="payment-icon">💳</div>
-        <div>
-          <h2>Online Card Payments</h2>
-          <p>Online payment පහසුකම සූදානම් වෙමින් පවතී.</p>
-          <small>Visa & Mastercard payment options coming soon.</small>
-        </div>
-        <span class="coming-badge">Coming Soon</span>
+    <section class="section" id="products">
+      <div class="section-heading">
+        <span>Our Collection</span>
+        <h2>Our Products</h2>
+        <p>ඔබට අවශ්‍ය සියලුම පොත්පත් සහ භාණ්ඩ</p>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="card-icon">📚</div>
+          <h3>School Books</h3>
+          <p>පාසල් පෙළපොත් සහ අමතර කියවීම් පොත්.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">📖</div>
+          <h3>Story Books & Novels</h3>
+          <p>කතා පොත්, නවකතා සහ රසවත් කියවීම්.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">✏️</div>
+          <h3>Stationery</h3>
+          <p>පෑන්, පැන්සල්, පොත් සහ ලිපිද්‍රව්‍ය.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">🎁</div>
+          <h3>Gift Items</h3>
+          <p>විවිධ අවස්ථා සඳහා තෑගි භාණ්ඩ.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">🎒</div>
+          <h3>School Supplies</h3>
+          <p>පාසල් බෑග් සහ පාසල් උපකරණ.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">🧠</div>
+          <h3>Educational Books</h3>
+          <p>අධ්‍යාපනික සහ දැනුම වර්ධනය කරන පොත්.</p>
+        </article>
       </div>
     </section>
 
-    <!-- AI UPDATES -->
-    <section class="section updates-section" id="updates">
-      <div class="container">
+    <section class="section" id="services">
+      <div class="section-heading">
+        <span>What We Do</span>
+        <h2>Our Services</h2>
+        <p>ඔබ වෙනුවෙන් අපගේ සේවාවන්</p>
+      </div>
 
-        <div class="section-heading">
-          <span class="eyebrow">🤖 SIPSARA AI UPDATES</span>
-          <h2>Latest <span>Updates</span></h2>
-          <p>SIPSARA වෙතින් අලුත්ම තොරතුරු සහ දැනුම.</p>
-        </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-icon">🖨️</div>
+          <h3>Printing & Photocopy</h3>
+          <p>Printing, photocopy සහ document සේවාවන්.</p>
+        </article>
 
-        <div id="posts" class="posts-grid">
-          <article class="product-card">
-            <div class="product-icon purple">✨</div>
-            <h3>අලුත් Updates ළඟදීම!</h3>
-            <p>අපගේ අලුත්ම පුවත් මෙහි පළවේ.</p>
+        <article class="card">
+          <div class="card-icon">🎨</div>
+          <h3>Photo Editing</h3>
+          <p>ඔබේ ඡායාරූප සඳහා සංස්කරණ සේවාවන්.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">👕</div>
+          <h3>T-Shirt Printing</h3>
+          <p>අලංකාර T-shirt නිර්මාණ සහ මුද්‍රණ.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">📱</div>
+          <h3>Mobile Reload</h3>
+          <p>විවිධ ජංගම දුරකථන ජාල සඳහා Reload.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">💡</div>
+          <h3>Bill Payments</h3>
+          <p>බිල්පත් ගෙවීමේ සේවාවන්.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">💻</div>
+          <h3>Online Services</h3>
+          <p>Online සහ Digital සේවාවන්.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="reload">
+      <div class="reload-box">
+        <div class="card-icon">📲</div>
+        <h2>Mobile Reload & Payments</h2>
+        <p>Mobile Reload සේවාව ලබාගැනීමට පහත බොත්තම භාවිතා කරන්න.</p>
+        <br>
+        <a class="btn" href="reload.html">Open Reload Service</a>
+      </div>
+    </section>
+
+    <section class="section" id="updates">
+      <div class="section-heading">
+        <span>Latest News</span>
+        <h2>SIPSARA Daily Updates</h2>
+        <p>අපගේ අලුත්ම පුවත් සහ දැනුම්දීම්</p>
+      </div>
+
+      <div class="updates-area">
+        <div class="posts-grid" id="posts">
+          <article class="card">
+            <div class="card-icon">✨</div>
+            <h3>Updates Loading...</h3>
+            <p>SIPSARA වෙතින් අලුත්ම පුවත් බලාපොරොත්තු වන්න.</p>
           </article>
         </div>
-
       </div>
     </section>
 
-    <!-- CONTACT -->
-    <section class="section contact-section" id="contact">
-      <div class="container">
+    <section class="section" id="contact">
+      <div class="section-heading">
+        <span>Get In Touch</span>
+        <h2>Contact SIPSARA</h2>
+        <p>අප සමඟ සම්බන්ධ වන්න</p>
+      </div>
 
-        <div class="section-heading">
-          <span class="eyebrow">💌 SAY HELLO</span>
-          <h2>Contact <span>Us</span></h2>
-          <p>ඔබට අවශ්‍ය ඕනෑම තොරතුරක් සඳහා අප අමතන්න.</p>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <strong>📍 Address</strong>
+          Bahukarya Godanagilla, Poththapitiya
         </div>
 
-        <div class="contact-grid">
-
-          <div class="contact-card">
-            <span>📍</span>
-            <h3>Our Location</h3>
-            <p>Bahukarya Godanagilla, Poththapitiya</p>
-          </div>
-
-          <div class="contact-card">
-            <span>📞</span>
-            <h3>Phone Number</h3>
-            <a href="tel:0742173720">074 217 3720</a>
-          </div>
-
-          <div class="contact-card">
-            <span>💬</span>
-            <h3>WhatsApp</h3>
-            <a href="https://wa.me/94750659855" target="_blank" rel="noopener">075 065 9855</a>
-          </div>
-
-          <div class="contact-card">
-            <span>✉️</span>
-            <h3>Email</h3>
-            <a href="mailto:bookshopsipsara@gmail.com">bookshopsipsara@gmail.com</a>
-          </div>
-
+        <div class="contact-item">
+          <strong>📞 Phone</strong>
+          <a href="tel:0742173720">074 217 3720</a>
         </div>
 
-        <div class="contact-action">
-          <a href="https://wa.me/94750659855" target="_blank" rel="noopener" class="btn btn-primary">
-            Chat on WhatsApp 💬
-          </a>
+        <div class="contact-item">
+          <strong>💬 WhatsApp</strong>
+          <a href="https://wa.me/94750659855" target="_blank" rel="noopener">075 065 9855</a>
         </div>
 
+        <div class="contact-item">
+          <strong>✉️ Email</strong>
+          <a href="mailto:bookshopsipsara@gmail.com">bookshopsipsara@gmail.com</a>
+        </div>
       </div>
     </section>
-
   </main>
 
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container footer-content">
-
-      <a href="#home" class="footer-logo">📚 SIPSARA BOOK SHOP</a>
-
-      <p>Read More. Learn More. Dream More!</p>
-
-      <div class="footer-links">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#products">Products</a>
-        <a href="#services">Services</a>
-        <a href="https://web.facebook.com/share/p/19ZMMtS5VL/" target="_blank" rel="noopener">Facebook</a>
-      </div>
-
-      <p class="copyright">
-        © <span id="year">2026</span> SIPSARA BOOK SHOP. All Rights Reserved.
-      </p>
-
-      <p class="developer">Powered by Sachintha Bandara</p>
-
-    </div>
+  <footer>
+    <h2>SIPSARA BOOK SHOP</h2>
+    <p>Read More. Learn More. Dream More!</p>
+    <p><a href="https://web.facebook.com/share/p/19ZMMtS5VL/" target="_blank" rel="noopener">Visit Our Facebook Page</a></p>
+    <p>© <span id="year"></span> SIPSARA BOOK SHOP. All Rights Reserved.</p>
+    <p>Powered by Sachintha Bandara</p>
   </footer>
 
-  <!-- FLOATING WHATSAPP -->
-  <a href="https://wa.me/94750659855" class="whatsapp-float"
-     target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-    💬
-  </a>
+  <a class="whatsapp" href="https://wa.me/94750659855" target="_blank" rel="noopener">💬 WhatsApp</a>
 
-  <script src="script.js"></script>
+  <script>
+    // Mobile navigation
+    const menuBtn = document.getElementById("menuBtn");
+    const nav = document.getElementById("nav");
+
+    menuBtn.addEventListener("click", () => {
+      nav.classList.toggle("open");
+      menuBtn.setAttribute(
+        "aria-expanded",
+        String(nav.classList.contains("open"))
+      );
+    });
+
+    nav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // Current year
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    // Safe HTML display
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[character]);
+    }
+
+    // Load AI posts from posts.json
+    async function loadPosts() {
+      const container = document.getElementById("posts");
+
+      try {
+        const response = await fetch("posts.json?t=" + Date.now());
+
+        if (!response.ok) {
+          throw new Error("Posts could not be loaded");
+        }
+
+        const posts = await response.json();
+
+        if (!Array.isArray(posts) || posts.length === 0) {
+          throw new Error("No posts available");
+        }
+
+        container.innerHTML = posts.map(post => `
+          <article class="card">
+            <div class="card-icon">✨</div>
+            <h3>${escapeHTML(post.title)}</h3>
+            <p>${escapeHTML(post.content)}</p>
+            <small>${escapeHTML(post.date)}</small>
+          </article>
+        `).join("");
+
+      } catch (error) {
+        container.innerHTML = `
+          <article class="card">
+            <div class="card-icon">📢</div>
+            <h3>Updates ළඟදීම!</h3>
+            <p>SIPSARA වෙතින් අලුත්ම පුවත් ඉක්මනින් බලාපොරොත්තු වන්න.</p>
+          </article>
+        `;
+      }
+    }
+
+    loadPosts();
+  </script>
 
 </body>
 </html>
