@@ -1,10 +1,11 @@
-// ==================================
-// SIPSARA BOOK SHOP
-// Website JavaScript
-// Powered by Sachintha Bandara
-// ==================================
 
-// Mobile Navigation
+/* =====================================
+   SIPSARA BOOK SHOP
+   Website JavaScript
+   Powered by Sachintha Bandara
+===================================== */
+
+// MOBILE NAVIGATION
 const menuBtn = document.getElementById("menuBtn");
 const nav = document.getElementById("nav");
 
@@ -24,14 +25,14 @@ if (menuBtn && nav) {
   });
 }
 
-// Automatic Current Year
+// AUTOMATIC CURRENT YEAR
 const year = document.getElementById("year");
 
 if (year) {
   year.textContent = new Date().getFullYear();
 }
 
-// Safe HTML Display
+// SAFE HTML DISPLAY
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, character => ({
     "&": "&amp;",
@@ -42,7 +43,7 @@ function escapeHTML(value) {
   })[character]);
 }
 
-// Load AI Daily Posts
+// LOAD AI DAILY POSTS
 async function loadPosts() {
   const postsContainer = document.getElementById("posts");
 
@@ -60,7 +61,7 @@ async function loadPosts() {
     if (!Array.isArray(posts) || posts.length === 0) {
       postsContainer.innerHTML = `
         <article class="card">
-          <h3>අලුත් Updates ළඟදීම!</h3>
+          <h3>✨ අලුත් Updates ළඟදීම!</h3>
           <p>SIPSARA වෙතින් අලුත්ම පුවත් බලාපොරොත්තු වන්න.</p>
         </article>
       `;
@@ -71,7 +72,7 @@ async function loadPosts() {
       <article class="card">
         <h3>${escapeHTML(post.title)}</h3>
         <p>${escapeHTML(post.content)}</p>
-        <small>${escapeHTML(post.date)}</small>
+        <small>📅 ${escapeHTML(post.date)}</small>
       </article>
     `).join("");
 
@@ -87,5 +88,6 @@ async function loadPosts() {
   }
 }
 
-// Start Website
+// START WEBSITE
 loadPosts();
+
