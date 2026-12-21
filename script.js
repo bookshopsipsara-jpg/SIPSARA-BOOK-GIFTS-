@@ -1,4 +1,3 @@
-
 // ==================================
 // SIPSARA BOOK SHOP
 // Website JavaScript
@@ -12,11 +11,15 @@ const nav = document.getElementById("nav");
 if (menuBtn && nav) {
   menuBtn.addEventListener("click", () => {
     nav.classList.toggle("open");
+
+    const isOpen = nav.classList.contains("open");
+    menuBtn.setAttribute("aria-expanded", String(isOpen));
   });
 
   nav.querySelectorAll("a").forEach(link => {
     link.addEventListener("click", () => {
       nav.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
     });
   });
 }
@@ -55,8 +58,12 @@ async function loadPosts() {
     const posts = await response.json();
 
     if (!Array.isArray(posts) || posts.length === 0) {
-      postsContainer.innerHTML =
-        '<article class="card"><h3>අලුත් Updates ළඟදීම!</h3></article>';
+      postsContainer.innerHTML = `
+        <article class="card">
+          <h3>අලුත් Updates ළඟදීම!</h3>
+          <p>SIPSARA වෙතින් අලුත්ම පුවත් බලාපොරොත්තු වන්න.</p>
+        </article>
+      `;
       return;
     }
 
@@ -71,8 +78,12 @@ async function loadPosts() {
   } catch (error) {
     console.error("AI Posts Error:", error);
 
-    postsContainer.innerHTML =
-      '<article class="card"><h3>Updates ළඟදීම!</h3><p>නැවත උත්සාහ කරන්න.</p></article>';
+    postsContainer.innerHTML = `
+      <article class="card">
+        <h3>Updates ළඟදීම!</h3>
+        <p>නැවත උත්සාහ කරන්න.</p>
+      </article>
+    `;
   }
 }
 
